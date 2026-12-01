@@ -25,6 +25,27 @@ document.addEventListener('DOMContentLoaded', function() {
 		});
 	}
 
+	// ---------- Navbar dropdown toggle ----------
+	const dropdowns = document.querySelectorAll('.nav-dropdown');
+	dropdowns.forEach(dropdown => {
+		const trigger = dropdown.querySelector('.dropdown-trigger');
+		if (!trigger) return;
+		trigger.addEventListener('click', function(e) {
+			e.stopPropagation();
+			const isOpen = dropdown.classList.toggle('open');
+			trigger.setAttribute('aria-expanded', isOpen);
+		});
+	});
+	document.addEventListener('click', function(e) {
+		dropdowns.forEach(dropdown => {
+			if (!dropdown.contains(e.target)) {
+				dropdown.classList.remove('open');
+				const trigger = dropdown.querySelector('.dropdown-trigger');
+				if (trigger) trigger.setAttribute('aria-expanded', 'false');
+			}
+		});
+	});
+
 	// ---------- Scroll reveal animations ----------
 	const revealElements = document.querySelectorAll(
 		'.service-card, .app-card, .game-card, .why-card, .stat-item, .section-header, .cta-content, .gamedev-cta, .genre-card, .tech-card, .contact-card'
