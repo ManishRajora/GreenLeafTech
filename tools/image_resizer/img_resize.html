@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="../../assets/company_logo_rembg1.png">
+  <title>Free Online Image Resizer – Resize by Pixels, Percentage &amp; KB | GreenLeafTech</title>
+  <meta name="description" content="Free online image resizer by GreenLeafTech. Resize images by exact pixels (width &amp; height), percentage, or target file size in KB. Convert and download as JPG, JPEG, PNG, or WEBP directly in your browser.">
+  <meta name="keywords" content="image resizer, free image resizer online, resize image in kb, resize image by pixels, resize image by percentage, image compressor, convert png to jpg, convert to webp, photo resizer, GreenLeafTech">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.greenleaftech.co.in/tools/image_resizer/img_resize.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GreenLeafTech">
+  <meta property="og:title" content="Free Online Image Resizer – Pixels, Percentage &amp; KB | GreenLeafTech">
+  <meta property="og:description" content="Resize and compress images in your browser by pixels, percentage, or target KB. Export as JPG, JPEG, PNG, or WEBP.">
+  <meta property="og:image" content="https://www.greenleaftech.co.in/assets/company_logo_rembg1.png">
+  <meta property="og:url" content="https://www.greenleaftech.co.in/tools/image_resizer/img_resize.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Online Image Resizer | GreenLeafTech">
+  <meta name="twitter:description" content="Resize images by pixels, percentage, or target KB and download in JPG, JPEG, PNG, or WEBP.">
+  <meta name="twitter:image" content="https://www.greenleaftech.co.in/assets/company_logo_rembg1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../greenLeafTech_style.css">
+  <link rel="stylesheet" href="img_resize.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "GreenLeafTech Free Image Resizer",
+    "url": "https://www.greenleaftech.co.in/tools/image_resizer/img_resize.html",
+    "description": "Free client-side image resizer and converter. Resize images by pixels, percentage, or target KB and download as JPG, JPEG, PNG, or WEBP.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "GreenLeafTech",
+      "url": "https://www.greenleaftech.co.in/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../../index.html" class="logo">
+        <img src="../../assets/company_logo_rembg1.webp" alt="GreenLeafTech" class="logo-icon">
+        GreenLeafTech
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="navMenu">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="dropdown-trigger active" aria-expanded="false" aria-haspopup="true">
+            Tools <span class="dropdown-arrow" aria-hidden="true">▾</span>
+          </button>
+          <ul class="dropdown-menu">
+            <li><a href="../qr-code-generator.html">QR Code Generator</a></li>
+            <li><a href="img_resize.html" class="active" aria-current="page">Image Resizer</a></li>
+          </ul>
+        </li>
+        <li><a href="../../game_development/flame_home.html" target="_blank" rel="noopener">Game Development</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Free Image Resizer</h1>
+        <p class="sub">Upload any image and resize it by exact pixels, percentage, or target file size in KB. Everything runs privately in your browser — download in JPG, JPEG, PNG, or WEBP.</p>
+
+        <div class="grid">
+          <!-- Preview & Download Stage -->
+          <section class="stage" aria-label="Image Preview">
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload or drop an image here">
+              <input type="file" id="fileInput" accept="image/*" hidden>
+              <div class="drop-empty" id="dropEmpty">
+                <div class="drop-icon" aria-hidden="true">🖼️</div>
+                <p class="drop-title">Drop an image here or <span class="drop-link">browse</span></p>
+                <p class="small">Supports PNG, JPG, JPEG, WEBP, GIF, BMP, SVG (or paste with Ctrl+V)</p>
+              </div>
+              <div class="preview-box" id="previewBox" hidden>
+                <img id="previewImg" alt="Resized image preview">
+              </div>
+            </div>
+
+            <div class="stats-bar" id="statsBar" hidden>
+              <div class="stat-pill">
+                <span class="stat-label">Original</span>
+                <span class="stat-val" id="origMeta">—</span>
+              </div>
+              <div class="stat-pill stat-pill-accent">
+                <span class="stat-label">Output</span>
+                <span class="stat-val" id="outMeta">—</span>
+              </div>
+            </div>
+
+            <p class="status-msg" id="statusMsg" role="status"></p>
+            <p class="warn" id="warnMsg" hidden></p>
+
+            <div class="actions">
+              <button type="button" class="primary" id="downloadBtn" disabled>Download Image</button>
+              <button type="button" id="changeImgBtn" hidden>Change Image</button>
+              <button type="button" id="resetBtn" hidden>Reset</button>
+            </div>
+            <p class="small">100% client-side processing — your images never leave your device.</p>
+          </section>
+
+          <!-- Controls Panel -->
+          <section class="panel" aria-label="Resize Settings">
+            <!-- 1. Resize Mode -->
+            <details class="sec" open>
+              <summary>1. Resize dimensions</summary>
+              <div class="body">
+                <div class="tabs" role="group" aria-label="Resize mode">
+                  <button type="button" data-mode="px" aria-pressed="true">Pixels (W × H)</button>
+                  <button type="button" data-mode="pct" aria-pressed="false">Percentage (%)</button>
+                </div>
+
+                <!-- Pixel Mode -->
+                <div data-for="px" class="body">
+                  <div class="row">
+                    <label>Width (px)
+                      <input type="number" id="widthPx" min="1" max="10000" step="1" placeholder="Width" disabled>
+                    </label>
+                    <label>Height (px)
+                      <input type="number" id="heightPx" min="1" max="10000" step="1" placeholder="Height" disabled>
+                    </label>
+                  </div>
+                  <label class="check-row">
+                    <input type="checkbox" id="lockAspect" checked>
+                    <span>Lock aspect ratio (keep proportions)</span>
+                  </label>
+                  <div class="chips" id="pxPresets" aria-label="Quick pixel presets">
+                    <button type="button" data-preset="orig" disabled>Original</button>
+                    <button type="button" data-preset="1920x1080" disabled>1920×1080</button>
+                    <button type="button" data-preset="1280x720" disabled>1280×720</button>
+                    <button type="button" data-preset="1080x1080" disabled>1080×1080</button>
+                    <button type="button" data-preset="800x600" disabled>800×600</button>
+                    <button type="button" data-preset="512x512" disabled>512×512</button>
+                  </div>
+                </div>
+
+                <!-- Percentage Mode -->
+                <div data-for="pct" class="body" hidden>
+                  <label>Scale: <span id="pctLabel">100%</span>
+                    <input type="range" id="pctRange" min="5" max="200" step="1" value="100" disabled>
+                  </label>
+                  <div class="row">
+                    <label>Exact percentage (%)
+                      <input type="number" id="pctInput" min="1" max="400" step="1" value="100" disabled>
+                    </label>
+                    <label>Resulting size
+                      <input type="text" id="pctPreviewDims" value="—" readonly>
+                    </label>
+                  </div>
+                  <div class="chips" id="pctPresets" aria-label="Quick percentage presets">
+                    <button type="button" data-pct="25" disabled>25%</button>
+                    <button type="button" data-pct="50" disabled>50%</button>
+                    <button type="button" data-pct="75" disabled>75%</button>
+                    <button type="button" data-pct="100" disabled>100%</button>
+                    <button type="button" data-pct="150" disabled>150%</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- 2. Target File Size (KB) & Quality -->
+            <details class="sec" open>
+              <summary>2. File size (KB) &amp; quality</summary>
+              <div class="body">
+                <label class="check-row">
+                  <input type="checkbox" id="useTargetKb">
+                  <span>Fit output under target file size (KB)</span>
+                </label>
+
+                <div id="targetKbBox" class="body" hidden>
+                  <label>Target max size (KB)
+                    <input type="number" id="targetKb" min="5" max="20480" step="1" value="100" disabled>
+                  </label>
+                  <div class="chips" id="kbPresets" aria-label="Target KB presets">
+                    <button type="button" data-kb="20" disabled>20 KB</button>
+                    <button type="button" data-kb="50" disabled>50 KB</button>
+                    <button type="button" data-kb="100" disabled>100 KB</button>
+                    <button type="button" data-kb="200" disabled>200 KB</button>
+                    <button type="button" data-kb="500" disabled>500 KB</button>
+                  </div>
+                  <p class="small">Automatically adjusts compression quality (and scales dimensions if needed) to stay under your KB limit.</p>
+                </div>
+
+                <div id="qualityBox" class="body">
+                  <label>Quality: <span id="qualityVal">90%</span>
+                    <input type="range" id="qualityRange" min="10" max="100" step="1" value="90" disabled>
+                  </label>
+                  <p class="small" id="qualityHint">Applies to JPG, JPEG, and WEBP. PNG is lossless.</p>
+                </div>
+              </div>
+            </details>
+
+            <!-- 3. Output Format -->
+            <details class="sec" open>
+              <summary>3. Output format</summary>
+              <div class="body">
+                <div class="tabs" role="group" aria-label="Output format">
+                  <button type="button" data-fmt="png" aria-pressed="false">PNG</button>
+                  <button type="button" data-fmt="jpg" aria-pressed="true">JPG</button>
+                  <button type="button" data-fmt="jpeg" aria-pressed="false">JPEG</button>
+                  <button type="button" data-fmt="webp" aria-pressed="false">WEBP</button>
+                </div>
+
+                <div id="bgFillRow" class="inline">
+                  <label class="inline">
+                    <input type="color" id="bgFill" value="#ffffff">
+                    <span>Background for transparent areas (JPG / JPEG)</span>
+                  </label>
+                </div>
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="info">
+      <div class="wrap">
+        <h2>How to resize an image</h2>
+        <ol class="steps">
+          <li><b>Upload your image</b>Drag &amp; drop, browse, or paste any image from your clipboard.</li>
+          <li><b>Set dimensions or KB</b>Resize by exact pixels (width &amp; height), percentage scale, or set a target max size in KB.</li>
+          <li><b>Pick output format</b>Choose PNG, JPG, JPEG, or WEBP and fine-tune compression quality.</li>
+          <li><b>Download instantly</b>Preview the exact file size in KB and download your resized image.</li>
+        </ol>
+
+        <h2>Frequently asked questions</h2>
+        <details class="faq">
+          <summary>Are my images uploaded to any server?</summary>
+          <p>No. All resizing, compression, and format conversion happen locally in your browser using HTML5 Canvas. Your files never leave your device.</p>
+        </details>
+        <details class="faq">
+          <summary>How does "Fit under target file size (KB)" work?</summary>
+          <p>When enabled, the tool automatically searches for the highest compression quality that keeps the file under your chosen KB limit. If the image is still larger than the target (or if PNG is selected), it gradually scales down dimensions until it fits.</p>
+        </details>
+        <details class="faq">
+          <summary>What is the difference between JPG, JPEG, PNG, and WEBP?</summary>
+          <p>JPG and JPEG are the same format (differing only by file extension) and are ideal for photos with small file sizes. PNG is lossless and preserves transparency. WEBP offers smaller file sizes than both JPG and PNG while supporting transparency.</p>
+        </details>
+
+        <div class="cta">
+          <p>Need an Android or iOS app, website, or custom software for your business? GreenLeafTech builds them.</p>
+          <a href="../../contact.html">Contact us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="../../assets/company_logo_rembg1.webp" alt="GreenLeafTech" class="footer-logo">
+        <span class="footer-brand-name">GreenLeafTech</span>
+      </div>
+      <div class="footer-links">
+        <a href="../../about.html" class="footer-link">About</a>
+        <a href="../../contact.html" class="footer-link">Contact</a>
+        <a href="../../game_development/flame_home.html" target="_blank" rel="noopener" class="footer-link">Flame Studio</a>
+        <a href="../../privacy-policy.html" class="footer-link">Privacy Policy</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="yr">2025</span> GreenLeafTech. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../../greenLeafTech_script.js"></script>
+  <script src="img_resize.js"></script>
+</body>
+</html>
