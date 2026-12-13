@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="../../assets/company_logo_rembg1.png">
+  <title>Free PDF to Image Converter – Split Pages to JPG, PNG &amp; WEBP | GreenLeafTech</title>
+  <meta name="description" content="Free online PDF to Image converter by GreenLeafTech. Split every PDF page into crisp images, download any single page as JPG, JPEG, PNG, or WEBP, or select multiple pages and download as a ZIP folder.">
+  <meta name="keywords" content="pdf to image, pdf to jpg, pdf to png, pdf to webp, split pdf pages to images, extract images from pdf, download pdf pages as zip, GreenLeafTech">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.greenleaftech.co.in/tools/pdf_to_img/pdf_to_img.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GreenLeafTech">
+  <meta property="og:title" content="Free PDF to Image Converter | GreenLeafTech">
+  <meta property="og:description" content="Split PDF pages into images in your browser. Download single pages in JPG, JPEG, PNG, or WEBP, or bundle multiple pages into a ZIP.">
+  <meta property="og:image" content="https://www.greenleaftech.co.in/assets/company_logo_rembg1.png">
+  <meta property="og:url" content="https://www.greenleaftech.co.in/tools/pdf_to_img/pdf_to_img.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free PDF to Image Converter | GreenLeafTech">
+  <meta name="twitter:description" content="Convert PDF pages to JPG, JPEG, PNG, or WEBP and download individually or as a ZIP archive.">
+  <meta name="twitter:image" content="https://www.greenleaftech.co.in/assets/company_logo_rembg1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../greenLeafTech_style.css">
+  <link rel="stylesheet" href="pdf_to_img.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "GreenLeafTech PDF to Image Converter",
+    "url": "https://www.greenleaftech.co.in/tools/pdf_to_img/pdf_to_img.html",
+    "description": "Free client-side PDF to Image converter. Split PDF pages into images, download individual pages as JPG, JPEG, PNG, or WEBP, or select multiple pages and download as a ZIP file.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "GreenLeafTech",
+      "url": "https://www.greenleaftech.co.in/"
+    }
+  }
+  </script>
+  <script>
+    window.va = window.va || function () {
+      (window.vaq = window.vaq || []).push(arguments);
+    };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../../index.html" class="logo">
+        <img src="../../assets/company_logo_rembg1.webp" alt="GreenLeafTech" class="logo-icon">
+        GreenLeafTech
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="navMenu">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../tools.html" class="active">Tools</a></li>
+        <li><a href="../../game_development/flame_home.html" target="_blank" rel="noopener">Game Development</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Free PDF to Image Converter</h1>
+        <p class="sub">Upload a PDF to split every page into a crisp image. Download any single page in JPG, JPEG, PNG, or WEBP, or select multiple pages and download them together as a ZIP folder.</p>
+
+        <!-- Upload & Options Bar -->
+        <div class="top-grid">
+          <section class="stage" aria-label="Upload PDF">
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload or drop a PDF file">
+              <input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+              <div class="drop-icon" aria-hidden="true">📑</div>
+              <p class="drop-title">Drop a PDF file here or <span class="drop-link">browse</span></p>
+              <p class="small">100% client-side — your PDF never leaves your device</p>
+            </div>
+
+            <div class="pdf-info" id="pdfInfo" hidden>
+              <div>
+                <strong id="pdfFileName">document.pdf</strong>
+                <span class="small" id="pdfFileMeta">0 pages</span>
+              </div>
+              <button type="button" id="changePdfBtn">Change PDF</button>
+            </div>
+          </section>
+
+          <section class="panel" aria-label="Export Settings">
+            <div class="setting-group">
+              <span class="setting-label">Output format</span>
+              <div class="tabs" role="group" aria-label="Output format">
+                <button type="button" data-fmt="png" aria-pressed="true">PNG</button>
+                <button type="button" data-fmt="jpg" aria-pressed="false">JPG</button>
+                <button type="button" data-fmt="jpeg" aria-pressed="false">JPEG</button>
+                <button type="button" data-fmt="webp" aria-pressed="false">WEBP</button>
+              </div>
+            </div>
+
+            <div class="row">
+              <label>Render resolution
+                <select id="scaleSelect">
+                  <option value="1">Standard (1x / 72 DPI)</option>
+                  <option value="1.5">Medium (1.5x / 108 DPI)</option>
+                  <option value="2" selected>High (2x / 144 DPI)</option>
+                  <option value="3">Ultra HD (3x / 216 DPI)</option>
+                </select>
+              </label>
+
+              <label id="qualityWrap">Image quality: <span id="qualityVal">92%</span>
+                <input type="range" id="qualityRange" min="20" max="100" step="1" value="92" disabled>
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <p class="status-msg" id="statusMsg" role="status"></p>
+        <p class="warn" id="warnMsg" hidden></p>
+
+        <!-- Selection Toolbar & Pages Grid -->
+        <section class="pages-section" id="pagesSection" hidden>
+          <div class="pages-toolbar">
+            <div class="selection-info">
+              <strong id="selectionCount">0 of 0 pages selected</strong>
+              <div class="sel-btns">
+                <button type="button" id="selectAllBtn">Select All</button>
+                <button type="button" id="deselectAllBtn">Deselect All</button>
+              </div>
+            </div>
+
+            <div class="download-actions">
+              <button type="button" id="downloadSingleSelBtn" disabled>Download Selected (.png)</button>
+              <button type="button" class="primary" id="downloadZipBtn" disabled>Download Selected as ZIP</button>
+            </div>
+          </div>
+
+          <div class="pages-grid" id="pagesGrid" aria-label="Rendered PDF pages"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="info">
+      <div class="wrap">
+        <h2>How to convert PDF to images</h2>
+        <ol class="steps">
+          <li><b>Upload your PDF</b>Drop any PDF file into the box above. Every page is rendered locally in your browser.</li>
+          <li><b>Choose format &amp; resolution</b>Pick PNG, JPG, JPEG, or WEBP and select your preferred render quality.</li>
+          <li><b>Download 1 page or many</b>Click Download on any page card, or select multiple pages to download them in a ZIP folder.</li>
+        </ol>
+
+        <div class="cta">
+          <p>Need an Android or iOS app, website, or custom tool for your business? GreenLeafTech builds them.</p>
+          <a href="../../contact.html">Contact us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="../../assets/company_logo_rembg1.webp" alt="GreenLeafTech" class="footer-logo">
+        <span class="footer-brand-name">GreenLeafTech</span>
+      </div>
+      <div class="footer-links">
+        <a href="../../about.html" class="footer-link">About</a>
+        <a href="../../contact.html" class="footer-link">Contact</a>
+        <a href="../tools.html" class="footer-link">Tools</a>
+        <a href="../../game_development/flame_home.html" target="_blank" rel="noopener" class="footer-link">Flame Studio</a>
+        <a href="../../privacy-policy.html" class="footer-link">Privacy Policy</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="yr">2025</span> GreenLeafTech. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="../../greenLeafTech_script.js"></script>
+  <script src="pdf_to_img.js"></script>
+</body>
+</html>

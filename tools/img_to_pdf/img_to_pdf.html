@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="../../assets/company_logo_rembg1.png">
+  <title>Free Image to PDF Converter – Merge, Reorder &amp; Compress | GreenLeafTech</title>
+  <meta name="description" content="Free online Image to PDF converter by GreenLeafTech. Combine single or multiple JPG, PNG, and WEBP images into one PDF, reorder or shuffle pages, choose compression level, and set a custom PDF filename.">
+  <meta name="keywords" content="image to pdf, jpg to pdf, png to pdf, merge images to pdf, compress image to pdf, free pdf converter online, reorder images pdf, GreenLeafTech">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.greenleaftech.co.in/tools/img_to_pdf/img_to_pdf.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GreenLeafTech">
+  <meta property="og:title" content="Free Image to PDF Converter | GreenLeafTech">
+  <meta property="og:description" content="Combine single or multiple images into a single PDF. Reorder pages, choose compression (None, Low, Mid, High), and customize filename in your browser.">
+  <meta property="og:image" content="https://www.greenleaftech.co.in/assets/company_logo_rembg1.png">
+  <meta property="og:url" content="https://www.greenleaftech.co.in/tools/img_to_pdf/img_to_pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Image to PDF Converter | GreenLeafTech">
+  <meta name="twitter:description" content="Convert single or multiple images into a single downloadable PDF with page reordering and compression control.">
+  <meta name="twitter:image" content="https://www.greenleaftech.co.in/assets/company_logo_rembg1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../greenLeafTech_style.css">
+  <link rel="stylesheet" href="img_to_pdf.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "GreenLeafTech Image to PDF Converter",
+    "url": "https://www.greenleaftech.co.in/tools/img_to_pdf/img_to_pdf.html",
+    "description": "Free client-side Image to PDF converter. Upload single or multiple images, reorder or shuffle pages, choose compression level, set filename, and download a single PDF.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "GreenLeafTech",
+      "url": "https://www.greenleaftech.co.in/"
+    }
+  }
+  </script>
+  <script>
+    window.va = window.va || function () {
+      (window.vaq = window.vaq || []).push(arguments);
+    };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../../index.html" class="logo">
+        <img src="../../assets/company_logo_rembg1.webp" alt="GreenLeafTech" class="logo-icon">
+        GreenLeafTech
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="navMenu">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../tools.html" class="active">Tools</a></li>
+        <li><a href="../../game_development/flame_home.html" target="_blank" rel="noopener">Game Development</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Free Image to PDF Converter</h1>
+        <p class="sub">Combine one or multiple images into a single PDF. Drag to reorder pages, choose your compression level, and name your final PDF — 100% private in your browser.</p>
+
+        <div class="grid">
+          <!-- Left: Upload & Reorder Stage -->
+          <section class="stage" aria-label="Images Queue">
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload or drop one or more images">
+              <input type="file" id="fileInput" accept="image/*" multiple hidden>
+              <div class="drop-icon" aria-hidden="true">📄</div>
+              <p class="drop-title">Drop images here or <span class="drop-link">browse files</span></p>
+              <p class="small">Select single or multiple JPG, PNG, WEBP, GIF, BMP images (or paste with Ctrl+V)</p>
+            </div>
+
+            <div class="queue-header" id="queueHeader" hidden>
+              <span class="queue-count" id="queueCount">0 images</span>
+              <div class="queue-actions">
+                <button type="button" id="addMoreBtn">+ Add More</button>
+                <button type="button" id="shuffleBtn" title="Randomize order">Shuffle</button>
+                <button type="button" id="reverseBtn" title="Reverse order">Reverse</button>
+                <button type="button" id="clearAllBtn" class="btn-danger">Clear All</button>
+              </div>
+            </div>
+
+            <ul class="image-list" id="imageList" aria-label="Selected images in PDF order"></ul>
+
+            <p class="small" id="emptyHint">Add at least one image to arrange pages and generate your PDF.</p>
+          </section>
+
+          <!-- Right: Settings & Convert Panel -->
+          <section class="panel" aria-label="PDF Settings">
+            <details class="sec" open>
+              <summary>1. Final PDF filename</summary>
+              <div class="body">
+                <label>File name
+                  <div class="filename-wrap">
+                    <input type="text" id="pdfName" value="greenleaftech-images" placeholder="Enter PDF file name" maxlength="80" autocomplete="off">
+                    <span class="filename-ext">.pdf</span>
+                  </div>
+                </label>
+              </div>
+            </details>
+
+            <details class="sec" open>
+              <summary>2. Image compression</summary>
+              <div class="body">
+                <div class="tabs" role="group" aria-label="Compression level">
+                  <button type="button" data-comp="none" aria-pressed="false">None</button>
+                  <button type="button" data-comp="low" aria-pressed="false">Low</button>
+                  <button type="button" data-comp="mid" aria-pressed="true">Mid</button>
+                  <button type="button" data-comp="high" aria-pressed="false">High</button>
+                </div>
+                <p class="small" id="compDesc">Balanced quality &amp; size (~65% quality, max 1600px). Ideal for sharing.</p>
+              </div>
+            </details>
+
+            <details class="sec" open>
+              <summary>3. Page layout</summary>
+              <div class="body">
+                <div class="row">
+                  <label>Page size
+                    <select id="pageSize">
+                      <option value="fit" selected>Fit to each image</option>
+                      <option value="a4-portrait">A4 Portrait</option>
+                      <option value="a4-landscape">A4 Landscape</option>
+                    </select>
+                  </label>
+                  <label>Page margin
+                    <select id="pageMargin">
+                      <option value="0" selected>No margin</option>
+                      <option value="18">Small (18 pt)</option>
+                      <option value="36">Medium (36 pt)</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+            </details>
+
+            <div class="convert-box">
+              <div class="summary-row">
+                <span>Total input size:</span>
+                <strong id="inputSizeText">0 KB</strong>
+              </div>
+              <div class="summary-row" id="resultSizeRow" hidden>
+                <span>Generated PDF size:</span>
+                <strong id="outputSizeText" class="text-ok">—</strong>
+              </div>
+              <p class="status-msg" id="statusMsg" role="status"></p>
+              <p class="warn" id="warnMsg" hidden></p>
+              <button type="button" class="primary convert-btn" id="convertBtn" disabled>Convert &amp; Download PDF</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="info">
+      <div class="wrap">
+        <h2>How to convert images to PDF</h2>
+        <ol class="steps">
+          <li><b>Upload images</b>Drop one or multiple images (JPG, PNG, WEBP) into the upload box.</li>
+          <li><b>Reorder or shuffle</b>Drag cards, use arrow buttons, or click Shuffle to set the exact page order.</li>
+          <li><b>Pick compression &amp; name</b>Choose None, Low, Mid, or High compression and enter your PDF filename.</li>
+          <li><b>Convert &amp; download</b>Click Convert &amp; Download PDF to build and save your file locally.</li>
+        </ol>
+
+        <div class="cta">
+          <p>Need an Android or iOS app, website, or custom tool for your business? GreenLeafTech builds them.</p>
+          <a href="../../contact.html">Contact us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="../../assets/company_logo_rembg1.webp" alt="GreenLeafTech" class="footer-logo">
+        <span class="footer-brand-name">GreenLeafTech</span>
+      </div>
+      <div class="footer-links">
+        <a href="../../about.html" class="footer-link">About</a>
+        <a href="../../contact.html" class="footer-link">Contact</a>
+        <a href="../tools.html" class="footer-link">Tools</a>
+        <a href="../../game_development/flame_home.html" target="_blank" rel="noopener" class="footer-link">Flame Studio</a>
+        <a href="../../privacy-policy.html" class="footer-link">Privacy Policy</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="yr">2025</span> GreenLeafTech. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../../greenLeafTech_script.js"></script>
+  <script src="img_to_pdf.js"></script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+/* ============================================
+   GreenLeafTech — Tools Hub Stylesheet
+   Matches global dark emerald theme
+   ============================================ */
+
+.tools-wrap {
+  max-width: var(--max-width, 1140px);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.tools-hero {
+  padding: clamp(40px, 6vw, 72px) 0 clamp(48px, 6vw, 80px);
+}
+
+.tools-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--green-300);
+  background: rgba(10, 200, 94, 0.12);
+  border: 1px solid rgba(10, 200, 94, 0.28);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.tools-hero h1 {
+  font-family: 'Outfit', 'Segoe UI', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: var(--text-primary);
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.02em;
+}
+
+.tools-sub {
+  color: var(--text-secondary);
+  font-size: 1.08rem;
+  line-height: 1.65;
+  max-width: 62ch;
+  margin-bottom: 2rem;
+}
+
+/* Toolbar: Filter chips + Search */
+.tools-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.tools-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm, 8px);
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-btn:hover {
+  color: var(--green-300);
+  border-color: rgba(10, 200, 94, 0.35);
+  background: rgba(10, 200, 94, 0.08);
+}
+
+.filter-btn.active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--green-500), var(--green-600));
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(10, 200, 94, 0.28);
+}
+
+.tools-search-wrap {
+  flex: 1 1 260px;
+  max-width: 340px;
+}
+
+.tools-search {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm, 8px);
+  padding: 0.6rem 0.95rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.tools-search::placeholder {
+  color: var(--text-muted);
+}
+
+.tools-search:focus {
+  outline: none;
+  border-color: var(--green-400);
+  box-shadow: 0 0 0 3px rgba(10, 200, 94, 0.14);
+}
+
+/* Tool Cards Grid */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.tool-card {
+  position: relative;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg, 20px);
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: transform var(--transition-smooth), border-color var(--transition-fast), box-shadow var(--transition-smooth);
+  overflow: hidden;
+}
+
+.tool-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(26, 230, 120, 0.08), transparent 65%);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  pointer-events: none;
+}
+
+.tool-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(10, 200, 94, 0.38);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35), 0 0 24px rgba(10, 200, 94, 0.1);
+}
+
+.tool-card:hover::before {
+  opacity: 1;
+}
+
+.tool-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tool-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 200, 94, 0.12);
+  border: 1px solid rgba(10, 200, 94, 0.25);
+  color: var(--green-400);
+}
+
+.tool-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.tool-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--green-300);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+.tool-card h2 {
+  font-family: 'Outfit', 'Segoe UI', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.tool-card p {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  margin: 0;
+  flex: 1;
+}
+
+.tool-features {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.2rem 0;
+  padding: 0;
+}
+
+.tool-features li {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 0.28rem 0.65rem;
+}
+
+.tool-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm, 8px);
+  background: linear-gradient(135deg, var(--green-500), var(--green-600));
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(10, 200, 94, 0.25);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.tool-cta:hover {
+  background: linear-gradient(135deg, var(--green-400), var(--green-500));
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(10, 200, 94, 0.35);
+}
+
+.tools-empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 2.5rem 1rem;
+  background: var(--surface-card);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-md, 12px);
+  margin-top: 1rem;
+}
+
+/* Bottom CTA */
+.tools-bottom-cta {
+  margin-top: 3rem;
+  background: linear-gradient(135deg, rgba(16, 101, 54, 0.35), rgba(21, 30, 26, 0.95));
+  border: 1px solid rgba(10, 200, 94, 0.25);
+  border-radius: var(--radius-lg, 20px);
+  padding: clamp(22px, 4vw, 34px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.tools-bottom-cta h3 {
+  font-family: 'Outfit', 'Segoe UI', sans-serif;
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.tools-bottom-cta p {
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  margin: 0;
+  max-width: 56ch;
+}
+
+@media (max-width: 780px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+  .tools-search-wrap {
+    max-width: none;
+    width: 100%;
+  }
+}
