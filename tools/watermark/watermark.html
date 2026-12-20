@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="../../assets/company_logo_rembg1.png">
+  <title>Free PDF Watermark Tool – Add or Remove Watermark Online | GreenLeafTech</title>
+  <meta name="description"
+    content="Free online PDF Watermark tool by GreenLeafTech. Add single or tiled diagonal watermarks with custom position, font, size, color, transparency, and shape, or remove watermarks from PDFs in your browser.">
+  <meta name="keywords"
+    content="pdf watermark, add watermark to pdf, remove watermark from pdf, diagonal watermark pdf, draggable pdf watermark, free pdf watermark tool, GreenLeafTech">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.greenleaftech.co.in/tools/watermark/watermark.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GreenLeafTech">
+  <meta property="og:title" content="Free PDF Watermark Tool – Add &amp; Remove | GreenLeafTech">
+  <meta property="og:description"
+    content="Add custom single or tiled diagonal watermarks to PDFs with live drag-and-drop preview, or remove existing watermarks in your browser.">
+  <meta property="og:image" content="https://www.greenleaftech.co.in/assets/company_logo_rembg1.png">
+  <meta property="og:url" content="https://www.greenleaftech.co.in/tools/watermark/watermark.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free PDF Watermark Tool | GreenLeafTech">
+  <meta name="twitter:description" content="Add or remove PDF watermarks directly in your browser with live preview.">
+  <meta name="twitter:image" content="https://www.greenleaftech.co.in/assets/company_logo_rembg1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../../greenLeafTech_style.css">
+  <link rel="stylesheet" href="watermark.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "GreenLeafTech PDF Watermark Tool",
+    "url": "https://www.greenleaftech.co.in/tools/watermark/watermark.html",
+    "description": "Free client-side PDF watermark tool. Add single draggable or tiled diagonal watermarks with custom font, size, color, transparency, and orientation, or remove watermarks from PDFs.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "GreenLeafTech",
+      "url": "https://www.greenleaftech.co.in/"
+    }
+  }
+  </script>
+  <script>
+    window.va = window.va || function () {
+      (window.vaq = window.vaq || []).push(arguments);
+    };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="../../index.html" class="logo">
+        <img src="../../assets/company_logo_rembg1.webp" alt="GreenLeafTech" class="logo-icon">
+        GreenLeafTech
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="navMenu">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../tools.html" class="active">Tools</a></li>
+        <li><a href="../../game_development/flame_home.html" target="_blank" rel="noopener">Game Development</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Free PDF Watermark Tool</h1>
+        <p class="sub">Add custom single or tiled diagonal watermarks with live drag-and-drop placement, or remove
+          watermarks from your PDF — 100% private in your browser.</p>
+
+        <!-- Main Mode Tabs: Add vs Remove -->
+        <div class="main-tabs" role="group" aria-label="Watermark action">
+          <button type="button" data-action="add" aria-pressed="true">Add Watermark</button>
+          <button type="button" data-action="remove" aria-pressed="false">Remove Watermark</button>
+        </div>
+
+        <div class="grid">
+          <!-- Left: Live PDF Page Preview Stage -->
+          <section class="stage" aria-label="PDF Preview">
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload or drop a PDF file">
+              <input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+              <div class="drop-icon" aria-hidden="true">💧</div>
+              <p class="drop-title">Drop a PDF file here or <span class="drop-link">browse</span></p>
+              <p class="small">100% client-side — your PDF never leaves your device</p>
+            </div>
+
+            <div class="preview-stage" id="previewStage" hidden>
+              <div class="preview-toolbar">
+                <div class="page-nav">
+                  <button type="button" id="prevPageBtn" disabled>←</button>
+                  <span id="pageIndicator">Page 1 of 1</span>
+                  <button type="button" id="nextPageBtn" disabled>→</button>
+                </div>
+                <button type="button" id="changePdfBtn">Change PDF</button>
+              </div>
+
+              <div class="canvas-wrap" id="canvasWrap">
+                <canvas id="pdfCanvas"></canvas>
+                <canvas id="overlayCanvas"></canvas>
+              </div>
+
+              <p class="small" id="previewHint">Drag anywhere on the preview to position your single watermark.</p>
+            </div>
+          </section>
+
+          <!-- Right: Controls Panel -->
+          <section class="panel" aria-label="Watermark Settings">
+            <!-- ADD WATERMARK SETTINGS -->
+            <div id="addPanel" class="panel-body">
+              <div class="setting-group">
+                <span class="setting-label">Watermark layout</span>
+                <div class="tabs two-col" role="group" aria-label="Watermark layout">
+                  <button type="button" data-layout="single" aria-pressed="true">Single Watermark</button>
+                  <button type="button" data-layout="tiled" aria-pressed="false">Many Diagonally</button>
+                </div>
+              </div>
+
+              <label>Watermark text
+                <input type="text" id="wmText" value="CONFIDENTIAL" maxlength="80" placeholder="Enter watermark text">
+              </label>
+
+              <div class="row">
+                <label>Font family
+                  <select id="wmFont">
+                    <option value="Helvetica" selected>Helvetica / Sans</option>
+                    <option value="TimesRoman">Times New Roman / Serif</option>
+                    <option value="Courier">Courier / Monospace</option>
+                  </select>
+                </label>
+                <label>Font style
+                  <select id="wmStyle">
+                    <option value="normal">Normal</option>
+                    <option value="bold" selected>Bold</option>
+                    <option value="italic">Italic</option>
+                    <option value="bolditalic">Bold Italic</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="row">
+                <label>Font size: <span id="wmSizeVal">48 pt</span>
+                  <input type="range" id="wmSize" min="14" max="120" step="1" value="48">
+                </label>
+                <label>Transparency (opacity): <span id="wmOpacityVal">30%</span>
+                  <input type="range" id="wmOpacity" min="5" max="100" step="1" value="30">
+                </label>
+              </div>
+
+              <div class="row">
+                <label class="color-label">Color
+                  <div class="inline">
+                    <input type="color" id="wmColor" value="#888888">
+                    <span class="small" id="wmColorHex">#888888</span>
+                  </div>
+                </label>
+
+                <div id="shapeGroup" class="setting-group">
+                  <span class="setting-label">Shape / Direction</span>
+                  <div class="tabs three-col" role="group" aria-label="Watermark orientation">
+                    <button type="button" data-shape="diagonal" aria-pressed="true">Diagonal</button>
+                    <button type="button" data-shape="horizontal" aria-pressed="false">Horizontal</button>
+                    <button type="button" data-shape="vertical" aria-pressed="false">Vertical</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="posGroup" class="pos-box">
+                <div class="inline-between">
+                  <span class="small">Position: <strong id="posReadout">50%, 50%</strong> (drag on preview)</span>
+                  <button type="button" id="centerPosBtn">Center</button>
+                </div>
+              </div>
+
+              <p class="status-msg" id="addStatusMsg" role="status"></p>
+              <p class="warn" id="addWarnMsg" hidden></p>
+
+              <button type="button" class="primary action-btn" id="applyAddBtn" disabled>Add Watermark &amp; Download
+                PDF</button>
+            </div>
+
+            <!-- REMOVE WATERMARK SETTINGS -->
+            <div id="removePanel" class="panel-body" hidden>
+              <p class="small">Automatically strips watermark annotations, watermark layers, translucent overlays, and
+                rotated watermark text across all pages.</p>
+
+              <label>Target watermark text (optional)
+                <input type="text" id="removeTargetText"
+                  placeholder="Leave blank for auto-detect, or enter text e.g. CONFIDENTIAL">
+              </label>
+
+              <label class="check-row">
+                <input type="checkbox" id="removeAnnotationsChk" checked>
+                <span>Remove watermark annotations &amp; optional layers</span>
+              </label>
+
+              <label class="check-row">
+                <input type="checkbox" id="removeTranslucentChk" checked>
+                <span>Remove translucent &amp; rotated watermark text</span>
+              </label>
+
+              <p class="status-msg" id="removeStatusMsg" role="status"></p>
+              <p class="warn" id="removeWarnMsg" hidden></p>
+
+              <button type="button" class="primary action-btn" id="applyRemoveBtn" disabled>Remove Watermarks &amp;
+                Download PDF</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="info">
+      <div class="wrap">
+        <h2>How to add or remove PDF watermarks</h2>
+        <ol class="steps">
+          <li><b>Upload your PDF</b>Drop any PDF file to load an instant page preview in your browser.</li>
+          <li><b>Customize or clean</b>Choose Single (drag anywhere, pick font, size, color, transparency &amp; shape)
+            or Many Diagonally — or switch to Remove Watermark.</li>
+          <li><b>Download your PDF</b>Apply your changes across all pages and download the updated PDF immediately.</li>
+        </ol>
+
+        <div class="cta">
+          <p>Need an Android or iOS app, website, or custom tool for your business? GreenLeafTech builds them.</p>
+          <a href="../../contact.html">Contact us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="../../assets/company_logo_rembg1.webp" alt="GreenLeafTech" class="footer-logo">
+        <span class="footer-brand-name">GreenLeafTech</span>
+      </div>
+      <div class="footer-links">
+        <a href="../../about.html" class="footer-link">About</a>
+        <a href="../../contact.html" class="footer-link">Contact</a>
+        <a href="../tools.html" class="footer-link">Tools</a>
+        <a href="../../game_development/flame_home.html" target="_blank" rel="noopener" class="footer-link">Flame
+          Studio</a>
+        <a href="../../privacy-policy.html" class="footer-link">Privacy Policy</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="yr">2026</span> GreenLeafTech. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+  <script src="../../greenLeafTech_script.js"></script>
+  <script src="watermark.js"></script>
+</body>
+
+</html>

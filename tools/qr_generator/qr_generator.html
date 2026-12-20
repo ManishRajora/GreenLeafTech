@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="../../assets/company_logo_rembg1.png">
+  <title>Free QR Code Generator Online – Custom QR Maker with Logo | GreenLeafTech</title>
+  <meta name="description"
+    content="Free online QR code generator by GreenLeafTech. Create custom QR codes for URLs, websites, UPI payments, WhatsApp, Play Store apps, and text. Add logo, dot styles, scan-me frame, and download PNG, JPG, SVG, or PDF with automatic scan test.">
+  <meta name="keywords"
+    content="qr code generator, free qr code generator, qr code maker, create qr code online, custom qr code generator, qr generator with logo, upi qr code generator, whatsapp qr code generator, play store qr code generator, GreenLeafTech">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.greenleaftech.co.in/tools/qr_generator/qr_generator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GreenLeafTech">
+  <meta property="og:title" content="Free QR Code Generator Online – Custom QR Maker with Logo | GreenLeafTech">
+  <meta property="og:description"
+    content="Create custom QR codes for Play Store, UPI payments, WhatsApp, websites and text. Add logo, dot styles, frame text, automatic scan test, and download PNG/JPG/SVG/PDF.">
+  <meta property="og:image" content="https://www.greenleaftech.co.in/assets/company_logo_rembg1.png">
+  <meta property="og:url" content="https://www.greenleaftech.co.in/tools/qr_generator/qr_generator.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free QR Code Generator Online | GreenLeafTech">
+  <meta name="twitter:description"
+    content="Create custom QR codes for links, UPI, WhatsApp &amp; Play Store with logo, frame text &amp; automatic scan verification.">
+  <meta name="twitter:image" content="https://www.greenleaftech.co.in/assets/company_logo_rembg1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../../greenLeafTech_style.css">
+  <link rel="stylesheet" href="qr_generator.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "GreenLeafTech Free QR Code Generator",
+    "url": "https://www.greenleaftech.co.in/tools/qr_generator/qr_generator.html",
+    "description": "Free online QR code generator for Play Store apps, UPI payments, website links, WhatsApp messages, and plain text with custom dot styles, logo embedding, frame text, and automatic scan verification.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "GreenLeafTech",
+      "url": "https://www.greenleaftech.co.in/"
+    }
+  }
+  </script>
+  <script>
+    window.va = window.va || function () {
+      (window.vaq = window.vaq || []).push(arguments);
+    };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="../../index.html" class="logo">
+        <img src="../../assets/company_logo_rembg1.webp" alt="GreenLeafTech" class="logo-icon">
+        GreenLeafTech
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="navMenu">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../tools.html" class="active">Tools</a></li>
+        <li><a href="../../game_development/flame_home.html" target="_blank" rel="noopener">Game Development</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Free QR code generator</h1>
+        <p class="sub">Make QR codes for Play Store apps, UPI payments, websites and WhatsApp. Choose dot styles, add
+          your logo and a “Scan me” frame. Every code is validated and scan-tested automatically.</p>
+
+        <div class="grid">
+          <section class="stage" aria-label="Preview">
+            <div class="label"><img id="qrImg" alt="Your QR code preview"></div>
+            <div class="scan" id="scan" role="status">Enter details to generate QR</div>
+            <p class="caption" id="cap"></p>
+            <p class="warn" id="warn" hidden></p>
+            <p class="meta" id="meta"></p>
+
+            <div class="fmt-group">
+              <span class="small">Select format:</span>
+              <div class="tabs" role="group" aria-label="Download format">
+                <button type="button" data-fmt="png" aria-pressed="true">PNG</button>
+                <button type="button" data-fmt="jpg" aria-pressed="false">JPG</button>
+                <button type="button" data-fmt="svg" aria-pressed="false">SVG</button>
+                <button type="button" data-fmt="pdf" aria-pressed="false">PDF</button>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="button" class="primary" id="downloadBtn" disabled>Download PNG</button>
+              <button type="button" id="copyLink" disabled>Copy link</button>
+            </div>
+            <p class="small">Tip: still test with your own phone camera before printing.</p>
+          </section>
+
+          <section class="panel" aria-label="Settings">
+            <details class="sec" open>
+              <summary>1. What should it open?</summary>
+              <div class="body">
+                <div class="tabs" role="group" aria-label="QR type">
+                  <button type="button" data-mode="play" aria-pressed="true">Play Store</button>
+                  <button type="button" data-mode="upi" aria-pressed="false">UPI payment</button>
+                  <button type="button" data-mode="url" aria-pressed="false">Website</button>
+                  <button type="button" data-mode="wa" aria-pressed="false">WhatsApp</button>
+                  <button type="button" data-mode="text" aria-pressed="false">Text</button>
+                </div>
+
+                <div data-for="play">
+                  <label>Package name or Play Store link
+                    <input type="text" id="pkg" placeholder="e.g. com.whatsapp" autocomplete="off" spellcheck="false">
+                    <span class="hint">Found in the Play Store link after <b>id=</b>, e.g. com.yourcompany.app</span>
+                  </label>
+                </div>
+
+                <div data-for="upi" hidden class="body">
+                  <div class="row">
+                    <label>UPI ID
+                      <input type="text" id="upiId" placeholder="e.g. yourname@okhdfcbank" autocomplete="off"
+                        spellcheck="false">
+                    </label>
+                    <label>Payee name
+                      <input type="text" id="upiName" placeholder="e.g. GreenLeafTech">
+                    </label>
+                  </div>
+                  <div class="row">
+                    <label>Amount ₹ <span class="hint">(empty = payer types it)</span>
+                      <input type="number" id="upiAmt" min="0" step="0.01" placeholder="e.g. 499">
+                    </label>
+                    <label>Note <span class="hint">(optional)</span>
+                      <input type="text" id="upiNote" placeholder="e.g. Order 1023" maxlength="50">
+                    </label>
+                  </div>
+                  <p class="small">Opens GPay, PhonePe, Paytm, BHIM and other UPI apps with these details filled in.</p>
+                </div>
+
+                <div data-for="url" hidden>
+                  <label>Website link
+                    <input type="url" id="url" placeholder="https://www.example.com" autocomplete="off"
+                      spellcheck="false">
+                    <span class="hint">Must include a valid domain (e.g. example.com or
+                      https://greenleaftech.co.in)</span>
+                  </label>
+                </div>
+
+                <div data-for="wa" hidden>
+                  <div class="row">
+                    <label>Number with country code
+                      <input type="text" id="waNum" placeholder="e.g. 919876543210" inputmode="numeric">
+                    </label>
+                    <label>Ready message
+                      <input type="text" id="waMsg" placeholder="e.g. Hi, I saw your video!">
+                    </label>
+                  </div>
+                </div>
+
+                <div data-for="text" hidden>
+                  <label>Text
+                    <textarea id="txt" placeholder="Enter any text or message..."></textarea>
+                  </label>
+                </div>
+              </div>
+            </details>
+
+            <details class="sec" open>
+              <summary>2. Dots, corners and colours</summary>
+              <div class="body">
+                <div class="row">
+                  <label>Dot shape
+                    <select id="dot">
+                      <option value="square">Square</option>
+                      <option value="rounded">Rounded</option>
+                      <option value="dots">Circles</option>
+                    </select>
+                  </label>
+                  <label>Corner style
+                    <select id="eye">
+                      <option value="square">Square</option>
+                      <option value="rounded">Rounded</option>
+                      <option value="circle">Circle</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="colors">
+                  <label><input type="color" id="fg" value="#000000"> Dots</label>
+                  <label><input type="color" id="eyeCol" value="#000000"> Corners</label>
+                  <label><input type="color" id="bgc" value="#ffffff"> Background</label>
+                </div>
+                <label>Error correction
+                  <select id="ecl">
+                    <option value="L">Low – simplest code</option>
+                    <option value="M" selected>Medium – recommended</option>
+                    <option value="Q">High – for print / small logo</option>
+                    <option value="H">Max – for logo</option>
+                  </select>
+                </label>
+              </div>
+            </details>
+
+            <details class="sec">
+              <summary>3. Logo</summary>
+              <div class="body">
+                <div class="inline">
+                  <label class="filebtn">Choose logo image<input type="file" id="logo" accept="image/*" hidden></label>
+                  <button type="button" id="noLogo" hidden>Remove logo</button>
+                </div>
+                <label>Logo size: <span id="lsizeV">22%</span>
+                  <input type="range" id="lsize" min="10" max="30" value="22">
+                </label>
+                <label>Space behind logo
+                  <select id="lbg">
+                    <option value="square">Square</option>
+                    <option value="rounded" selected>Rounded square</option>
+                    <option value="circle">Circle</option>
+                    <option value="none">None (logo on top of dots)</option>
+                  </select>
+                </label>
+                <p class="small">With a logo, error correction is set to Max. Watch the scan check — if it fails, make
+                  the logo smaller.</p>
+              </div>
+            </details>
+
+            <details class="sec">
+              <summary>4. Frame with text</summary>
+              <div class="body">
+                <div class="row">
+                  <label>Frame
+                    <select id="frame">
+                      <option value="none">No frame</option>
+                      <option value="label">Text below</option>
+                      <option value="box" selected>Box with text</option>
+                    </select>
+                  </label>
+                  <label class="inline" style="align-self:end"><input type="color" id="frameCol" value="#16803c"> Frame
+                    colour</label>
+                </div>
+                <label>Text
+                  <input type="text" id="frameTxt" value="SCAN ME" maxlength="40">
+                </label>
+                <div class="chips" id="frameChips">
+                  <button type="button">SCAN ME</button>
+                  <button type="button">Get it on Play Store</button>
+                  <button type="button">Scan to pay</button>
+                  <button type="button">Download the app</button>
+                </div>
+              </div>
+            </details>
+
+            <details class="sec" open>
+              <summary>5. Size</summary>
+              <div class="body">
+                <div class="tabs" role="group" aria-label="Size mode">
+                  <button type="button" data-unit="px" aria-pressed="true">Pixels (screen, video)</button>
+                  <button type="button" data-unit="print" aria-pressed="false">Print size</button>
+                </div>
+                <div data-unitfor="px" class="body">
+                  <label>Width in pixels
+                    <input type="number" id="px" value="1080" min="100" max="6000" step="1">
+                  </label>
+                  <div class="chips" id="pxChips">
+                    <button type="button">512</button>
+                    <button type="button">1080</button>
+                    <button type="button">1920</button>
+                    <button type="button">2048</button>
+                    <button type="button">4000</button>
+                  </div>
+                </div>
+                <div data-unitfor="print" class="row" hidden>
+                  <label>Width
+                    <input type="number" id="pw" value="5" min="1" max="200" step="0.1">
+                  </label>
+                  <label>Unit
+                    <select id="pu">
+                      <option value="cm">cm</option>
+                      <option value="in">inch</option>
+                    </select>
+                  </label>
+                  <label>Quality
+                    <select id="dpi">
+                      <option value="150">150 DPI</option>
+                      <option value="300" selected>300 DPI (print)</option>
+                      <option value="600">600 DPI</option>
+                    </select>
+                  </label>
+                </div>
+                <label>Quiet border
+                  <select id="margin">
+                    <option value="1">1 square – smallest</option>
+                    <option value="2" selected>2 squares – recommended</option>
+                    <option value="3">3 squares</option>
+                    <option value="4">4 squares – official standard</option>
+                  </select>
+                  <span class="hint">Smaller border = bigger code in the same image. Use 1 only on a plain light
+                    background.</span>
+                </label>
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="info">
+      <div class="wrap">
+        <h2>How to make the best QR code</h2>
+        <ol class="steps">
+          <li><b>Choose what it opens</b>Play Store app, UPI payment, website, WhatsApp chat or text.</li>
+          <li><b>Style it</b>Pick dot and corner shapes, your colours, a logo and a “Scan me” frame.</li>
+          <li><b>Check the scan test</b>A green “Scans OK” means the code was read back correctly. Red means change
+            colours or make the logo smaller.</li>
+          <li><b>Pick format and download</b>Select PNG, JPG, SVG or PDF and click Download.</li>
+        </ol>
+
+        <h2>Frequently asked questions</h2>
+        <details class="faq">
+          <summary>Do these QR codes expire?</summary>
+          <p>No. They are static QR codes: the link is stored inside the image itself, so it works forever and no
+            account is needed.</p>
+        </details>
+        <details class="faq">
+          <summary>How does the UPI QR code work?</summary>
+          <p>It holds a standard UPI payment link with your UPI ID and name, and optionally an amount and a note.
+            Scanning it with GPay, PhonePe, Paytm or BHIM opens the payment screen with these details filled in. Always
+            make a small test payment first.</p>
+        </details>
+        <details class="faq">
+          <summary>What does the scan test check?</summary>
+          <p>After drawing your code, the page reads it back with a QR scanner and compares the result with what you
+            entered. It catches most problems from colours, dot styles and logos. Real cameras vary, so also test with
+            your phone.</p>
+        </details>
+        <details class="faq">
+          <summary>Is my data stored anywhere?</summary>
+          <p>No. Everything happens in your browser. Nothing you type is sent to our server.</p>
+        </details>
+
+        <div class="cta">
+          <p>Need an Android or iOS app, website or game for your business? GreenLeafTech builds them.</p>
+          <a href="../../contact.html">Contact us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="../../assets/company_logo_rembg1.webp" alt="GreenLeafTech" class="footer-logo">
+        <span class="footer-brand-name">GreenLeafTech</span>
+      </div>
+      <div class="footer-links">
+        <a href="../../about.html" class="footer-link">About</a>
+        <a href="../../contact.html" class="footer-link">Contact</a>
+        <a href="../tools.html" class="footer-link">Tools</a>
+        <a href="../../game_development/flame_home.html" target="_blank" rel="noopener" class="footer-link">Flame
+          Studio</a>
+        <a href="../../privacy-policy.html" class="footer-link">Privacy Policy</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="yr">2026</span> GreenLeafTech. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" crossorigin="anonymous"></script>
+  <script src="../../greenLeafTech_script.js"></script>
+  <script src="qr_generator.js"></script>
+</body>
+
+</html>

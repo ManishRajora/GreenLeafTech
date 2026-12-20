@@ -1,27 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="../../assets/company_logo_rembg1.png">
   <title>Free Image to PDF Converter – Merge, Reorder &amp; Compress | GreenLeafTech</title>
-  <meta name="description" content="Free online Image to PDF converter by GreenLeafTech. Combine single or multiple JPG, PNG, and WEBP images into one PDF, reorder or shuffle pages, choose compression level, and set a custom PDF filename.">
-  <meta name="keywords" content="image to pdf, jpg to pdf, png to pdf, merge images to pdf, compress image to pdf, free pdf converter online, reorder images pdf, GreenLeafTech">
+  <meta name="description"
+    content="Free online Image to PDF converter by GreenLeafTech. Combine single or multiple JPG, PNG, and WEBP images into one PDF, reorder or shuffle pages, choose compression level, and set a custom PDF filename.">
+  <meta name="keywords"
+    content="image to pdf, jpg to pdf, png to pdf, merge images to pdf, compress image to pdf, free pdf converter online, reorder images pdf, GreenLeafTech">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.greenleaftech.co.in/tools/img_to_pdf/img_to_pdf.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GreenLeafTech">
   <meta property="og:title" content="Free Image to PDF Converter | GreenLeafTech">
-  <meta property="og:description" content="Combine single or multiple images into a single PDF. Reorder pages, choose compression (None, Low, Mid, High), and customize filename in your browser.">
+  <meta property="og:description"
+    content="Combine single or multiple images into a single PDF. Reorder pages, choose compression (None, Low, Mid, High), and customize filename in your browser.">
   <meta property="og:image" content="https://www.greenleaftech.co.in/assets/company_logo_rembg1.png">
   <meta property="og:url" content="https://www.greenleaftech.co.in/tools/img_to_pdf/img_to_pdf.html">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Free Image to PDF Converter | GreenLeafTech">
-  <meta name="twitter:description" content="Convert single or multiple images into a single downloadable PDF with page reordering and compression control.">
+  <meta name="twitter:description"
+    content="Convert single or multiple images into a single downloadable PDF with page reordering and compression control.">
   <meta name="twitter:image" content="https://www.greenleaftech.co.in/assets/company_logo_rembg1.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="../../greenLeafTech_style.css">
   <link rel="stylesheet" href="img_to_pdf.css">
   <script type="application/ld+json">
@@ -53,6 +60,7 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
+
 <body>
   <header>
     <nav>
@@ -77,12 +85,14 @@
     <section class="hero">
       <div class="wrap">
         <h1>Free Image to PDF Converter</h1>
-        <p class="sub">Combine one or multiple images into a single PDF. Drag to reorder pages, choose your compression level, and name your final PDF — 100% private in your browser.</p>
+        <p class="sub">Combine one or multiple images into a single PDF. Drag to reorder pages, choose your compression
+          level, and name your final PDF — 100% private in your browser.</p>
 
         <div class="grid">
           <!-- Left: Upload & Reorder Stage -->
           <section class="stage" aria-label="Images Queue">
-            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload or drop one or more images">
+            <div class="dropzone" id="dropzone" tabindex="0" role="button"
+              aria-label="Upload or drop one or more images">
               <input type="file" id="fileInput" accept="image/*" multiple hidden>
               <div class="drop-icon" aria-hidden="true">📄</div>
               <p class="drop-title">Drop images here or <span class="drop-link">browse files</span></p>
@@ -111,7 +121,8 @@
               <div class="body">
                 <label>File name
                   <div class="filename-wrap">
-                    <input type="text" id="pdfName" value="greenleaftech-images" placeholder="Enter PDF file name" maxlength="80" autocomplete="off">
+                    <input type="text" id="pdfName" value="greenleaftech-images" placeholder="Enter PDF file name"
+                      maxlength="80" autocomplete="off">
                     <span class="filename-ext">.pdf</span>
                   </div>
                 </label>
@@ -127,7 +138,8 @@
                   <button type="button" data-comp="mid" aria-pressed="true">Mid</button>
                   <button type="button" data-comp="high" aria-pressed="false">High</button>
                 </div>
-                <p class="small" id="compDesc">Balanced quality &amp; size (~65% quality, max 1600px). Ideal for sharing.</p>
+                <p class="small" id="compDesc">Balanced quality &amp; size (~65% quality, max 1600px). Ideal for
+                  sharing.</p>
               </div>
             </details>
 
@@ -164,7 +176,8 @@
               </div>
               <p class="status-msg" id="statusMsg" role="status"></p>
               <p class="warn" id="warnMsg" hidden></p>
-              <button type="button" class="primary convert-btn" id="convertBtn" disabled>Convert &amp; Download PDF</button>
+              <button type="button" class="primary convert-btn" id="convertBtn" disabled>Convert &amp; Download
+                PDF</button>
             </div>
           </section>
         </div>
@@ -177,7 +190,8 @@
         <ol class="steps">
           <li><b>Upload images</b>Drop one or multiple images (JPG, PNG, WEBP) into the upload box.</li>
           <li><b>Reorder or shuffle</b>Drag cards, use arrow buttons, or click Shuffle to set the exact page order.</li>
-          <li><b>Pick compression &amp; name</b>Choose None, Low, Mid, or High compression and enter your PDF filename.</li>
+          <li><b>Pick compression &amp; name</b>Choose None, Low, Mid, or High compression and enter your PDF filename.
+          </li>
           <li><b>Convert &amp; download</b>Click Convert &amp; Download PDF to build and save your file locally.</li>
         </ol>
 
@@ -199,14 +213,16 @@
         <a href="../../about.html" class="footer-link">About</a>
         <a href="../../contact.html" class="footer-link">Contact</a>
         <a href="../tools.html" class="footer-link">Tools</a>
-        <a href="../../game_development/flame_home.html" target="_blank" rel="noopener" class="footer-link">Flame Studio</a>
+        <a href="../../game_development/flame_home.html" target="_blank" rel="noopener" class="footer-link">Flame
+          Studio</a>
         <a href="../../privacy-policy.html" class="footer-link">Privacy Policy</a>
       </div>
-      <p class="footer-copy">&copy; <span id="yr">2025</span> GreenLeafTech. All rights reserved.</p>
+      <p class="footer-copy">&copy; <span id="yr">2026</span> GreenLeafTech. All rights reserved.</p>
     </div>
   </footer>
 
   <script src="../../greenLeafTech_script.js"></script>
   <script src="img_to_pdf.js"></script>
 </body>
+
 </html>
